@@ -1,4 +1,4 @@
-from flask import Flask, request, abort, redirect, url_for, render_template #pip install flask
+from flask import Flask, request, abort, redirect, url_for, render_template, session #pip install flask
 from markupsafe import escape
 from databases import Database
 
@@ -47,12 +47,13 @@ def login():
     user_password = request.form.get('log_pass', '')
     if db.select_users(user_login, user_password) is not None:
         return "Successful login"
-    else return render_template('login.html', error='Incorrect username or password'
+    else:
+        return render_template('login.html', error='Incorrect username or password')
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
-        if request.method == 'GET':
-            return render_template('register.html')
+    if request.method == 'GET':
+        return render_template('register.html')
     email = request.form.get('reg_email', '').strip()
     password = request.form.get('reg_pass', '')
 
@@ -75,5 +76,5 @@ def register():
 
 if __name__ == '__main__':
     print_examples()
-    db = Database('localhost', 'root', 'root', 'academy')
+    db = Database('localhost', 'root', 'root', 'flask_auth')
     app.run(host='0.0.0.0', port=15000, debug=True)

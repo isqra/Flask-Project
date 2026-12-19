@@ -7,6 +7,9 @@
         <input type="text" name="log_name" placeholder="Enter your email address" required>
         <input type="password" name="log_pass" placeholder="Enter your password" required>
         <button type="submit">Confirm</button>
+        {% if error %}
+        <p>{{ error }}</p>
+        {% endif %}
     </form>
     </body>
 </html>
